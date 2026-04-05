@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💕</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe6eb, #ffd6e0);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    h2 {
+      margin: 20px 0;
+      color: #333;
+    }
+
+    .btn {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #ccc;
+    }
+
+    .heart {
+      position: fixed;
+      color: red;
+      animation: fall 3s linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <img src="del2.jpeg" alt="photo">
+  <h2> mlm ini jalan yuk del 😊</h2>
+
+  <button class="btn yes" onclick="kirimWA()">OK 💕</button>
+  <button class="btn no" id="noBtn">Nggak 😢</button>
+</div>
+
+<script>
+  // ✅ GANTI NOMOR DI SINI
+  function kirimWA() {
+    let nomor = "6281392153616"; // GANTI nomor kamu
+    let pesan = "okey, jemput ya nanti ❤️";
+
+    let url = "https://wa.me/" + nomor + "?text=" + encodeURIComponent(pesan);
+
+    window.open(url, "_blank");
+
+    // efek love
+    for (let i = 0; i < 20; i++) {
+      buatLove();
+    }
+  }
+
+  // ❌ tombol No kabur
+  const noBtn = document.getElementById("noBtn");
+
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random() * 250 + "px";
+    noBtn.style.left = Math.random() * 250 + "px";
+  });
+
+  // ❤️ animasi love
+  function buatLove() {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
